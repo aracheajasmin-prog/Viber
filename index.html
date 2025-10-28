@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jotfor.ms/agent/embedjs/019a2a59cb6e767ebfe9737878766f2f72f5/embed.js"></script>
+
+  <title>Viber</title>
+  <style>
+   
+    .jfAgentWrapper {
+      left: 20px !important;
+      right: auto !important;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      height: 100vh;
+      background-color: #d7cff4;
+    }
+
+    .chat-app {
+      width: 400px;
+      background: #fff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      border-bottom: 1px solid white;
+      background-color: #7a5bd1;
+    }
+
+    .header img {
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      margin-right: 10px;
+    }
+
+    .header input {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 20px;
+      border: none;
+      background: #f0f0f0;
+    }
+
+    .stories {
+      display: flex;
+      padding: 10px;
+      border-bottom: 1px solid #7a5bd1;
+      background-color: #7a5bd1;
+    }
+
+    .story {
+      flex: none;
+      margin-right: 10px;
+    }
+
+    .story img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+
+    .chat-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      background-color: #7a5bd1;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .chat {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      border-bottom: 1px solid #7a5bd1;
+      cursor: pointer;
+    }
+
+    .chat:hover,
+    .chat.active {
+      background: #9f87ff;
+    }
+
+    .chat img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      margin-right: 12px;
+    }
+
+    .chat-details {
+      flex: 1;
+    }
+
+    .chat-name {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 2px;
+      color: white;
+    }
+
+    .chat-message {
+      font-size: 13px;
+      color: white;
+    }
+
+    .chat-time {
+      font-size: 12px;
+      color: indigo;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      padding: 12px;
+      border-bottom: 1px solid white;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      color: indigo;
+      font-size: 20px;
+      background-color: #E6E6FA;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      background: #d7cff4;
+    }
+
+    .message {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .message.sent {
+      justify-content: flex-end;
+      color: white;
+    }
+
+    .message-content {
+      max-width: 60%;
+      padding: 10px 15px;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .message.sent .message-content {
+      background-color: #9f87ff;
+    }
+
+    .chat-input {
+      padding: 15px;
+      border-top: 1px solid #d7cff4;
+      background: #E6E6FA;
+      display: flex;
+      align-items: center;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 15px;
+      border-radius: 20px;
+      border: 1px solid #d7bfdc;
+      outline: none;
+    }
+
+    .chat-input button {
+      margin-left: 10px;
+      padding: 10px 15px;
+      background: #7a5bd1;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .chat-input button:hover {
+      background: purple;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="chat-app">
+    <div class="header">
+      <img src="images/viber.jpg" alt="Logo">
+      <input type="text" placeholder="Search">
+    </div>
+
+    <div class="stories">
+      <div class="story"><img src="images/jasmin.jpg"></div>
+      <div class="story"><img src="images/norielle.jpg"></div>
+      <div class="story"><img src="images/daniel.jpg"></div>
+      <div class="story"><img src="images/brian.jpg"></div>
+      <div class="story"><img src="images/angel.jpg"></div>
+      <div class="story"><img src="images/jamaica.jpg"></div>
+      <div class="story"><img src="images/josephine.jpg"></div>
+      <div class="story"><img src="images/radjama.jpg"></div>
+    </div>
+
+    <ul class="chat-list">
+      <li class="chat active">
+        <img src="images/jasmin.jpg">
+        <div class="chat-details">
+          <div class="chat-name">Jasmin Arachea</div>
+          <div class="chat-message">Hey!</div>
+        </div>
+        <div class="chat-time">11:12</div>
+      </li>
+      <li class="chat">
+        <img src="images/daniel.jpg">
+        <div class="chat-details">
+          <div class="chat-name">Daniel Cave</div>
+          <div class="chat-message">Hello!</div>
+        </div>
+        <div class="chat-time">11:11</div>
+      </li>
+      <li class="chat">
+        <img src="images/norielle.jpg">
+        <div class="chat-details">
+          <div class="chat-name">Norielle Villarico</div>
+          <div class="chat-message">Hello!</div>
+        </div>
+        <div class="chat-time">11:10</div>
+      </li>
+      <li class="chat">
+        <img src="images/radjama.jpg">
+        <div class="chat-details">
+          <div class="chat-name">Radjma Rabanillo</div>
+          <div class="chat-message">Hello!</div>
+        </div>
+        <div class="chat-time">11:10</div>
+      </li>
+      <li class="chat">
+        <img src="images/jamaica.jpg">
+        <div class="chat-details">
+          <div class="chat-name">Jamaica Caranay</div>
+          <div class="chat-message">Hello!</div>
+        </div>
+        <div class="chat-time">11:09</div>
+      </li>
+      <li class="chat">
+        <img src="images/angel.jpg">
+        <div class="chat-details">
+          <div class="chat-name">Angel Rulloda</div>
+          <div class="chat-message">Hello!</div>
+        </div>
+        <div class="chat-time">11:08</div>
+      </li>
+      <li class="chat">
+        <img src="images/brian.jpg">
+        <div class="chat-details">
+          <div class="chat-name">Brian Petalver</div>
+          <div class="chat-message">Hello!</div>
+        </div>
+        <div class="chat-time">11:07</div>
+      </li>
+      <li class="chat">
+        <img src="images/lakshal.jpg">
+        <div class="chat-details">
+          <div class="chat-name">Lakshal</div>
+          <div class="chat-message">Hello!</div>
+        </div>
+        <div class="chat-time">11:06</div>
+      </li>
+      <li class="chat">
+        <img src="images/elmar.jpg">
+        <div class="chat-details">
+          <div class="chat-name">Elmar Raut-raut</div>
+          <div class="chat-message">Hello!</div>
+        </div>
+        <div class="chat-time">11:05</div>
+      </li>
+      <li class="chat">
+        <img src="images/josephine.jpg">
+        <div class="chat-details">
+          <div class="chat-name">Josephine De Vera</div>
+          <div class="chat-message">Hello!</div>
+        </div>
+        <div class="chat-time">11:04</div>
+      </li>
+      <li class="chat">
+        <img src="images/jannele.jpg">
+        <div class="chat-details">
+          <div class="chat-name">Janelle Zamora</div>
+          <div class="chat-message">Hello!</div>
+        </div>
+        <div class="chat-time">11:03</div>
+      </li>
+
+    </ul>
+  </div>
+
+  <div class="main">
+    <div class="chat-header" id="chat-header">
+      Jasmin Arachea
+      <div class="chat-actions">
+        <i class="fas fa-phone" style="font-size:24px; margin: 9px; color:purple;"></i>
+        <i class="fas fa-video" style="font-size:24px; color:purple;"></i>
+      </div>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="message">
+        <div class="message-content">Hello!</div>
+      </div>
+      <div class="message sent">
+        <div class="message-content">Hey Jasmin!</div>
+      </div>
+      <div class="message">
+        <div class="message-content">I have a question</div>
+      </div>
+      <div class="message">
+        <div class="message-content">Do we have a class today?</div>
+      </div>
+      <div class="message sent">
+        <div class="message-content">Yes we have</div>
+      </div>
+      <div class="message">
+        <div class="message-content">Ohh</div>
+      </div>
+      <div class="message">
+        <div class="message-content">Okayyy</div>
+      </div>
+      <div class="message">
+        <div class="message-content">Thanks a lot!!</div>
+      </div>
+
+    </div>
+
+    <div class="chat-input">
+      <input type="text" placeholder="Type a message..." />
+      <button>➤</button>
+    </div>
+  </div>
+
+  <script>
+   
+    let savedMessages = JSON.parse(localStorage.getItem('chatMessages')) || {};
+    
+    const chatTemplates = {
+      "Jasmin Arachea": [
+        { sender: 'them', content: 'Hello!' },
+        { sender: 'me', content: 'Hey Jasmin!' },
+        { sender: 'them', content: 'I have a question' },
+        { sender: 'them', content: 'Do we have a class today?' },
+        { sender: 'me', content: 'Yes, we have' },
+        { sender: 'them', content: 'Ohh' },
+        { sender: 'them', content: 'Okayyy' },
+        { sender: 'them', content: 'Thanks a lot!!' },
+      ],
+      "Daniel Cave": [
+        { sender: 'them', content: 'Hi there!' },
+        { sender: 'me', content: 'Hello Daniel!' },
+        { sender: 'them', content: 'What time are you going to school?' },
+        { sender: 'me', content: 'Umm..' },
+        { sender: 'me', content: 'Probably 10' },
+        { sender: 'me', content: 'I dont know exactly' },
+        { sender: 'them', content: 'Okay!' },
+        { sender: 'them', content: 'Thank you!' },
+      ],
+      "Norielle Villarico": [
+        { sender: 'them', content: 'Good morning!' },
+        { sender: 'me', content: 'Good morning Nori!' },
+        { sender: 'them', content: 'Do we have any quiz today?' },
+        { sender: 'me', content: 'Oh..' },
+        { sender: 'me', content: 'I also dont know..TT' },
+        { sender: 'me', content: 'I will ask my friends about it' },
+        { sender: 'them', content: 'Okay!' },
+        { sender: 'them', content: 'Thank you!!' },
+        { sender: 'me', content: 'No worries!' },
+
+      ],
+      "Radjma Rabanillo": [
+        { sender: 'them', content: 'Hello!' },
+        { sender: 'me', content: 'Hey Ate Radj!' },
+        { sender: 'me', content: 'What is it?' },
+        { sender: 'them', content: 'Our prof is looking for you' },
+        { sender: 'me', content: 'Why?' },
+        { sender: 'them', content: 'I dont know' },
+        { sender: 'them', content: 'Just come here' },
+        { sender: 'them', content: 'Hurry up!' },
+      ],
+      "Jamaica Caranay": [
+        { sender: 'them', content: 'Hello!' },
+        { sender: 'them', content: 'Are you coming to school today?' },
+        { sender: 'me', content: 'Yeah' },
+        { sender: 'me', content: 'Why?' },
+        { sender: 'them', content: 'Just asking' },
+        { sender: 'me', content: 'Okay' },
+        { sender: 'me', content: '...' },
+      ],
+      "Angel Rulloda": [
+        { sender: 'them', content: 'Hiii!' },
+        { sender: 'me', content: 'Hellooo!!' },
+        { sender: 'them', content: 'Can I borrow your pen later?' },
+        { sender: 'them', content: 'I really need it' },
+        { sender: 'them', content: 'Pleaseeee' },
+        { sender: 'me', content: 'Ohh' },
+        { sender: 'me', content: 'Okayyy' },
+        { sender: 'me', content: 'You can borrow my pen' },
+        { sender: 'me', content: 'No worries' },
+        { sender: 'them', content: 'Thank you so mucchh!' },
+      ],
+      "Brian Petalver": [
+        { sender: 'them', content: 'Hello!' },
+        { sender: 'me', content: 'Hey Brian!' },
+        { sender: 'them', content: 'May ginagawa ka?' },
+        { sender: 'me', content: 'Wala naman bakit?' },
+        { sender: 'them', content: 'Tara laro tyo ml' },
+        { sender: 'them', content: 'Pa Mythical Glory lang' },
+        { sender: 'me', content: 'Tara! Ano oras' },
+        { sender: 'them', content: 'Pagkatapos ko kumain' },
+        { sender: 'me', content: 'Game!' },
+      ],
+      "Harvie Peralta": [
+        { sender: 'them', content: 'wASSUPP!' },
+        { sender: 'me', content: '?1?!?' },
+        { sender: 'them', content: 'OPEN' },
+        { sender: 'them', content: 'cod' },
+        { sender: 'me', content: 'waittt' },
+        { sender: 'me', content: 'maya' },
+        { sender: 'me', content: 'may gawin pa me' },
+        { sender: 'them', content: 'ok' },
+      ],
+      "Elmar Raut-raut": [
+        { sender: 'them', content: 'teh' },
+        { sender: 'me', content: 'why' },
+        { sender: 'them', content: 'pa cash in' },
+        { sender: 'them', content: '500' },
+        { sender: 'them', content: 'bayaran ko next week' },
+        { sender: 'me', content: 'lol' },
+        { sender: 'me', content: 'wala laman' },
+        { sender: 'me', content: 'AHAHAHAHAAH' },
+      ],
+      "Josephine De Vera": [
+        { sender: 'them', content: 'Hello!' },
+        { sender: 'me', content: 'Hey Josephine!' },
+        { sender: 'them', content: 'Hello!' },
+        { sender: 'me', content: 'Busy ka?' },
+        { sender: 'them', content: 'Hindi naman' },
+        { sender: 'me', content: 'Laro tyo badmindon' },
+        { sender: 'them', content: 'Tara' },
+
+      ],
+      "Janelle Zamora": [
+        { sender: 'them', content: 'Hello!' },
+        { sender: 'me', content: 'Hey Janelle!' },
+        { sender: 'me', content: 'Nakariview kana?' },
+        { sender: 'them', content: 'Oo naman' },
+        { sender: 'me', content: 'Anong type ng Quiz?' },
+        { sender: 'them', content: 'Multiple Choice, Identification' },
+        { sender: 'me', content: 'Ahhhhhh!!' },
+        { sender: 'them', content: 'Thank you so mucchh!' },
+
+
+      ],
+    };
+
+    const chats = document.querySelectorAll('.chat');
+    const chatHeader = document.getElementById('chat-header');
+    const messagesContainer = document.getElementById('messages');
+
+  
+    function loadMessages(name) {
+      const defaultMessages = chatTemplates[name] || [];
+      const savedContactMessages = savedMessages[name] || [];
+      return [...defaultMessages, ...savedContactMessages];
+    }
+
+  
+    function displayMessages(name) {
+      const messages = loadMessages(name);
+      messagesContainer.innerHTML = '';
+      messages.forEach(msg => {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'message' + (msg.sender === 'me' ? ' sent' : '');
+        msgDiv.innerHTML = `<div class="message-content">${msg.content}</div>`;
+        messagesContainer.appendChild(msgDiv);
+      });
+      
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+ 
+    const chatInput = document.querySelector('.chat-input input');
+    const sendButton = document.querySelector('.chat-input button');
+
+    function sendMessage() {
+      const message = chatInput.value.trim();
+      if (message) {
+        const activeChatName = document.getElementById('chat-header').textContent.trim().split('\n')[0];
+        
+        if it doesn't exis7t
+        if (!savedMessages[activeChatName]) {
+          savedMessages[activeChatName] = [];
+        }
+        
+        savedMessages[activeChatName].push({
+          sender: 'me',
+          content: message
+        });
+        
+        
+        localStorage.setItem('chatMessages', JSON.stringify(savedMessages));
+        
+        
+        displayMessages(activeChatName);
+        
+        
+        chatInput.value = '';
+      }
+    }
+
+    
+    sendButton.addEventListener('click', sendMessage);
+
+    
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+
+    chats.forEach(chat => {
+      chat.addEventListener('click', () => {
+        chats.forEach(c => c.classList.remove('active'));
+        chat.classList.add('active');
+
+        const name = chat.querySelector('.chat-name').innerText;
+        chatHeader.innerHTML = `${name}
+          <div class="chat-actions">
+            <i class="fas fa-phone" style="font-size:24px; margin: 9px; color:purple;"></i>
+            <i class="fas fa-video" style="font-size:24px; color:purple;"></i>
+          </div>`;
+
+        displayMessages(name);
+      });
+    });
+  </script>
+</body>
+
+</html>
